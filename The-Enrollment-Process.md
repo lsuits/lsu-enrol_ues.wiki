@@ -1,6 +1,14 @@
-The UES enrollment process is tied directly to the provisioning process.
+The UES enrollment process is explain to varying degree of detail in this article.
 
-## Workflow
+## Batter's Up!
+
+The process is kicked off by [[Cron]]. UES creates an enrollment provider plugin from a list of installed [[Plugins]], and uses this plugin to its knowledge to the enrollment information storage. The storage could be a file, database, web service, etc.
+
+## Provisioning
+
+With the created enrollment provider, UES starts provisioning while conforming to a concrete workflow:
+
+### Workflow
 
 * Semesters are provisioned
 * Courses and Sections are provisioned
