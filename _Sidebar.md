@@ -4,6 +4,8 @@
 - [[Plugin API]]
 - [[Custom DAO's]]
 - [[Plugins]]
+
   - [[LSU Provider]]
   - [[Fake Provider]]
+
 - [[Extensions]]
