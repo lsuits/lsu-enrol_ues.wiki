@@ -1,5 +1,6 @@
 
 - [[Home]]
+- [[Cron]]
 - [[Public API]]
 - [[Automatic Error Handling]]
 - [[Events]]
