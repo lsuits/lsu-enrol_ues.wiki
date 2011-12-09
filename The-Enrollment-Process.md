@@ -15,7 +15,7 @@ The UES enrollment process is tied directly to the provisioning process.
 
 The system couples provisioning, creation, and enrollment by default, but there are ways to control creation and enrollment by handling events and changing a section, teacher, or student status.
 
-During each run, stored sections, teachers, and student statuses are marked as `pending` for each provisioned semester. Once the item is provisioned (section, student, teacher), the item's status is changed to `processed`. The event corresponding to the item is fired. The handler of this event can check that requirements are met, and simply change the status back to `pending`. The CPS block would use this for unwanted sections / courses, or course creation and enrollment.
+During each run, stored sections, teachers, and student statuses are marked as `pending` for each provisioned semester. Once the item is provisioned (section, student, teacher), the item's status is changed to `processed`. The event corresponding to the item is fired. The handler of this event can check that requirements are met, and simply change the status back to `pending`. The [CPS](https://github.com/lsuits/cps) extension uses this for unwanted sections / courses, or course creation and enrollment.
 
 The `processed` status means action will be taken (course created and enrolled). Users that remain `pending` when action is taken means they will be `unenrolled`. A successful action will result in the corresponding status:
 
