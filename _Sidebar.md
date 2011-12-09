@@ -4,8 +4,6 @@
 - Moodle Administration
     - [[Cron]]
     - [[Plugins]]
-        - [[LSU Provider]]
-        - [[Fake Provider]]
     - [[Extensions]]
 - Developers
     - [[Public API]]
