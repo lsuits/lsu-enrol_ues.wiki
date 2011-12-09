@@ -5,7 +5,7 @@ Welcome to the UES wiki!
 The UES (Universal Enrollment Service) is a Moodle 2.x enrollment plugin capable of extensions and plugins at multiple levels. It originated at LSU to solve the enrollment problem once and for all. UES contains backend information that maps to very common university SIS constraints that are currently not present in Moodle. These are:
 
 - Semesters
-- Courses (Departments and Course Numbers)
+- Courses (Departments codes and Course numbers)
 - Sections (Section numbers to Courses)
 - Teachers tied to sections
   - Primary (Editing teachers)
