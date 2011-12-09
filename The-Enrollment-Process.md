@@ -1,10 +1,4 @@
-The CPS enrollment process is tied directly to the provisioning process.
-
-To process enrollment for a particular Moodle course:
-
-``` scala
-cps::reprocess_course($COURSE);
-```
+The UES enrollment process is tied directly to the provisioning process.
 
 ## Workflow
 
@@ -13,9 +7,9 @@ cps::reprocess_course($COURSE);
 * Teachers are provisioned to sections
 * Students are provisioned to sections
  * Courses are created and users are enrolled
- * Current enrollment is diff'd, and un-provisioned users are unenrolled
- * Teacher enrollment is compared, and fires `cps_section_primary_change` to be handled
-* Un-provisioned sections are hidden (this may become an LSU-specific postprocess functionality)
+ * Current enrollment is compared, and un-provisioned users are unenrolled
+ * Teacher enrollment is compared, and fires `ues_section_primary_change` to be handled
+* Un-provisioned sections are hidden
 
 ## Controlling Creation
 
@@ -45,4 +39,4 @@ There are some major benefits by abstracting specific enrollment behaviors from 
 Some cons:
 
 * The enrollment process _could_ become very complicated, if multiple blocks or modules handled the events in conflicting ways.
-* Other campuses may have to overwrite behaviors by implementing a local plugin, block, or module.
+* Overwriting behaviors must become a program.
