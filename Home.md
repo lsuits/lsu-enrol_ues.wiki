@@ -12,7 +12,7 @@ The UES (Universal Enrollment Service) is a Moodle 2.x enrollment plugin capable
   - Non-primary (non-editing teachers)
 - Students tied to sections
 
-All of this information contains a corresponding _meta_ table, which is capable of extending existing DB tables. A separate meta table exists for Moodle users which allows for information like student classifications, majors, total credit hours, etc, for an existing Moodle user.
+All of this information contains a corresponding _meta_ table, which is capable of extending existing DB tables. A separate meta table exists for Moodle users which allows for information like student classifications, majors, total credit hours, etc, for an existing Moodle user. [[The enrollment process]], by default, is actually really simple. 
 
 The UES is a large program with customization at its core. The documentation is split up to target specific Moodle audiences.
 

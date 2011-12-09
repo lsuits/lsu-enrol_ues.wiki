@@ -1,5 +1,5 @@
 - [[Home]]
-- [[The Process]]
+- [[The Enrollment Process]]
 - Moodle Administration
     - [[Cron]]
     - [[Plugins]]
