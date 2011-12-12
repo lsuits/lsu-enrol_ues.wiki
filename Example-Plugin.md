@@ -32,7 +32,7 @@ abstract class file_source {
     foreach ($lines as $line) {
       $extracted = $this->extract($line);
 
-      if (!$this->is_valid($line)) {
+      if (!$this->is_valid($extracted)) {
         continue;
       }
       
