@@ -45,4 +45,4 @@ $handlers = array("ues_student_enroll" => array(
 ));
 ```
 
-Now, every time a student registers for a course for he first time, they will be greeted with a welcome message. This a very trivial example, but it would be possible to give the instructor the ability to customize a greeting message and use it.
+Now, every time a student registers for a course for the first time, they will be greeted with a welcome message. This a very trivial example, but it would be possible to give the instructor the ability to customize a greeting message and use it.
