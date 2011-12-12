@@ -1,4 +1,4 @@
-The enrollment module can automatically reprocess any errors it may have experienced during the automatic [[Cron]] run. This is extremely important if the process runs in the early morning where no human should be awake to manage the errors.
+The enrollment module can automatically reprocess any errors it may have experienced during the automatic [[cron]] run. This is extremely important if the process runs in the early morning where no human should be awake to manage the errors.
 
 Developers can inject their own errors and error handlers into [[the enrollment process]], should they desire. Some applicable points would be custom provider `preprocess` and `postprocess`.
 
