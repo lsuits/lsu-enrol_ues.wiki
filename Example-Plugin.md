@@ -22,7 +22,7 @@ abstract file_source {
   }
 
   function is_valid($extracted) {
-    return $this->row_count != count($line);
+    return $this->row_count > count($line);
   }
 
   function process() {
@@ -44,6 +44,8 @@ abstract file_source {
 }
 
 class file_semesters extends file_source implements semester_processor {
+  var $row_count = 4;
+
   function transform($extracted) {
     $semester = new stdClass;
     $semester->year = $extracted[0];
