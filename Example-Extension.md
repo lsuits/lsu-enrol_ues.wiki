@@ -7,6 +7,8 @@ The only two areas that will be highlighted for UES are `example/db/events.php` 
 In `eventslib.php`:
 
 ``` scala
+<?php
+
 abstract class ues_greeting_events {
   function greet($user, $message) {
     $message = new stdClass;
