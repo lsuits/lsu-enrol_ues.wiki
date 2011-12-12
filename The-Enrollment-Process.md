@@ -21,7 +21,7 @@ With the created enrollment provider, UES starts provisioning while conforming t
 
 ## Manifestation
 
-UES calls making the provisioned data into Moodle data (courses, role assignments, etc), __Manifestation__.
+UES calls converting provisioned data into Moodle data (courses, role assignments, etc), __Manifestation__.
 
 The system couples provisioning and manifestation by default, but there are ways to control creation and enrollment by handling [[events]] through [[extensions]] by changing a section, teacher, or student status.
 
