@@ -19,13 +19,15 @@ With the created enrollment provider, UES starts provisioning while conforming t
  * Teacher enrollment is compared, and fires `ues_section_primary_change` to be handled
 * Un-provisioned sections are hidden
 
-## Controlling Creation
+## Manifestation
 
-The system couples provisioning, creation, and enrollment by default, but there are ways to control creation and enrollment by handling events and changing a section, teacher, or student status.
+UES calls making the provisioned data into Moodle data (courses, role assignments, etc), __Manifestation__.
 
-During each run, stored sections, teachers, and student statuses are marked as `pending` for each provisioned semester. Once the item is provisioned (section, student, teacher), the item's status is changed to `processed`. The event corresponding to the item is fired. The handler of this event can check that requirements are met, and simply change the status back to `pending`. The [CPS](https://github.com/lsuits/cps) extension uses this for unwanted sections / courses, or course creation and enrollment.
+The system couples provisioning and manifestation by default, but there are ways to control creation and enrollment by handling [[events]] through [[extensions]] and changing a section, teacher, or student status.
 
-The `processed` status means action will be taken (course created and enrolled). Users that remain `pending` when action is taken means they will be `unenrolled`. A successful action will result in the corresponding status:
+During each run, stored sections, teachers, and student statuses are marked as `pending` for each provisioned semester. Once the item is provisioned (section, student, teacher), the item's status is changed to `processed`. The event corresponding to the item is fired. The handler of this event can check that requirements are met, and simply change the status back to `pending`. For example: the [CPS](https://github.com/lsuits/cps) extension uses this for unwanted sections / courses, or course creation and enrollment.
+
+The `processed` status means that manifestation will occur. Users that remain `pending` when manifestation occurs will be `unenrolled`. A successful manifestation will result in the corresponding status:
 
 * sections become `manifested` or `skipped`
 * teachers become `enrolled` or `unenrolled`
