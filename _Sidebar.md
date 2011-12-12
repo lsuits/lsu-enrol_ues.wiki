@@ -9,6 +9,7 @@
     - [[Automatic Error Handling]]
     - [[Events]]
     - [[Plugin API]]
+    - [[DAO API]]
     - [[Custom DAO's]]
 - Examples
   - [[Example Plugin]]
