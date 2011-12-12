@@ -10,3 +10,7 @@
     - [[Events]]
     - [[Plugin API]]
     - [[Custom DAO's]]
+    - Examples
+      - [[Example Plugin]]
+      - [[Example Extension]]
+      - [[Example DAO's]]
