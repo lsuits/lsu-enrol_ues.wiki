@@ -3,7 +3,7 @@ UES enrollment tries to be as automatic as possible by running during Moodle [cr
 ## Settings
 
 - _Daily Cron_: If this is enabled, then UES is automatic. Otherwise, UES is run manually by directing your browser to `{MOODLE_WEB_ROOT}/admin/cron.php`.
-- _Currently Running_: This setting is set by UES when [[the enrollment process]] starts and unset when the process finishes. This setting exists to prevent overlapping UES processes. Should something terrible have happened during the process, an admin can manual unset this setting for the next cron run.
+- _Currently Running_: This setting is set by UES when [[the enrollment process]] starts and unset when the process finishes. This setting exists to prevent overlapping UES processes. Should something terrible have happened during the process, an admin can manually unset this setting for the next cron run.
 - _Starting Hour_: This setting will make sure that UES starts on this particular hour. Ideally, you would want this hour to be a low usage time like early in the morning or late at night.
 - _Error Threshold_: Should any errors occur during previous enrollment processes, UES will try to automatically reprocess the errors with the given error state. This setting will limit the number of errors it can process automatically.
 - _Email Logs_: At the end of [[the enrollment process]], UES will email the execution log to all system admins. This log is lengthy, and could potentially occur daily, so some system admins might want to opt out of getting this type of email. Regardless of this setting, an error log is sent to each admin.
