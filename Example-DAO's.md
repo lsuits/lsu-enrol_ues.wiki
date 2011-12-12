@@ -28,7 +28,7 @@ class ues_greeting extends ues_external {
     $greeting = self::get($params);
 
     if (empty($greeting)) {
-      $section = ues_section:get(array("id" => $params["sectionid"]));
+      $section = ues_section::get(array("id" => $params["sectionid"]));
 
       $greeting = new stdClass;
       $greeting->userfrom = 1;
