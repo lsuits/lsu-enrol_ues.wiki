@@ -7,7 +7,7 @@ For convenience sake, I'll put the processors in `processors.php` and the provid
 ``` scala
 <?php
 
-abstract file_source {
+abstract class file_source {
   var $row_count;
 
   function __construct($path) {
