@@ -18,7 +18,7 @@ The UES is a large program with customization at its core. The documentation is 
 
 ## Moodle Administration
 
-Those who are interested in installing this module, configuring [[Cron]], or finding [[Plugins]] or [[Extensions]] that may prove useful, should follow the links under _Moodle Administration_.
+Those who are interested in installing this module, configuring [[cron]], or finding [[plugins]] or [[extensions]] that may prove useful, should follow the links under _Moodle Administration_.
 
 ## Developers
 
