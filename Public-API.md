@@ -1,38 +1,38 @@
-The enrollment module gives the developer working on outside plugins to interact directly with the enrollment process through the public API, synonymously, the `cps` object.
+The enrollment module gives the developer working on outside plugins a way to interact directly with the enrollment process through the public API, synonymously, the `ues` object.
 
 ## Reprocessing
 
-The enrollment module is scheduled to run daily somewhere between 2 and 3 am. By this time, new enrollment information may be available. To reprocess a course on demand (fetches new enrollment from the provider and performs enrollment):
+The enrollment module is scheduled to run daily somewhere in the hour of your choosing. By this time, new enrollment information may be available. To reprocess a course on demand (fetches new enrollment from the provider and performs enrollment):
 
 ``` scala
-$errors = cps::reprocess_course($course); // Done
+$errors = ues::reprocess_course($course); // Done
 ```
 
 The following reprocess functions are available:
 
 - `reprocess_course` takes in a Moodle course
-- `reprocess_sections` takes in a collection of `cps_section`s
-- `reprocess_for` takes in a `cps_teacher`, and reprocesses all section for him / her
+- `reprocess_sections` takes in a collection of `ues_section`s
+- `reprocess_for` takes in a `ues_teacher`, and reprocesses all section for him / her
 
 ## Handling Enrollment
 
-Outside systems may add or modify how Moodle data is representing the CPS enrollment data (the [[CPS Enrollment Process]] is actually very simple).
+Outside systems may add or modify how Moodle data is representing the enrollment data ([[the Enrollment Process]] is actually very simple).
 
 ```scala
 
-$sections = cps_section::from_course($course);
+$sections = ues_section::from_course($course);
 
 // Going to unenroll everyone
-cps::unenroll_users($sections);
+ues::unenroll_users($sections);
 
-// Going to reenroll everyone
-cps::enroll_users($sections);
+// Going to re-enroll everyone
+ues::enroll_users($sections);
 ```
 
-A common idiom is: unenroll users, do some work, enroll users / create courses. the `inject_manifest` function takes care of this for you.
+A common idiom is: unenroll users, do some work, enroll users / create courses. The `inject_manifest` function takes care of this for you.
 
 ``` scala
-cps::inject_manifest($sections, function($section) use ($newid) {
+ues::inject_manifest($sections, function($section) use ($newid) {
     $section->idnumber = $newid;
 });
 ```
