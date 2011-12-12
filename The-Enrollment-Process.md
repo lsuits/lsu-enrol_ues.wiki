@@ -1,27 +1,29 @@
-The CPS enrollment process is tied directly to the provisioning process.
+The UES enrollment process is explain to varying degree of detail in this article.
 
-To process enrollment for a particular Moodle course:
+## Batter's Up!
 
-``` scala
-cps::reprocess_course($COURSE);
-```
+The process is kicked off by Moodle [[Cron]]. UES creates an enrollment provider plugin from a list of installed [[Plugins]], and uses this plugin as its knowledge to the enrollment information storage. The storage could be a file, database, web service, etc.
 
-## Workflow
+## Provisioning
+
+With the created enrollment provider, UES starts provisioning while conforming to a concrete workflow:
+
+### Workflow
 
 * Semesters are provisioned
 * Courses and Sections are provisioned
 * Teachers are provisioned to sections
 * Students are provisioned to sections
  * Courses are created and users are enrolled
- * Current enrollment is diff'd, and un-provisioned users are unenrolled
- * Teacher enrollment is compared, and fires `cps_section_primary_change` to be handled
-* Un-provisioned sections are hidden (this may become an LSU-specific postprocess functionality)
+ * Current enrollment is compared, and un-provisioned users are unenrolled
+ * Teacher enrollment is compared, and fires `ues_section_primary_change` to be handled
+* Un-provisioned sections are hidden
 
 ## Controlling Creation
 
 The system couples provisioning, creation, and enrollment by default, but there are ways to control creation and enrollment by handling events and changing a section, teacher, or student status.
 
-During each run, stored sections, teachers, and student statuses are marked as `pending` for each provisioned semester. Once the item is provisioned (section, student, teacher), the item's status is changed to `processed`. The event corresponding to the item is fired. The handler of this event can check that requirements are met, and simply change the status back to `pending`. The CPS block would use this for unwanted sections / courses, or course creation and enrollment.
+During each run, stored sections, teachers, and student statuses are marked as `pending` for each provisioned semester. Once the item is provisioned (section, student, teacher), the item's status is changed to `processed`. The event corresponding to the item is fired. The handler of this event can check that requirements are met, and simply change the status back to `pending`. The [CPS](https://github.com/lsuits/cps) extension uses this for unwanted sections / courses, or course creation and enrollment.
 
 The `processed` status means action will be taken (course created and enrolled). Users that remain `pending` when action is taken means they will be `unenrolled`. A successful action will result in the corresponding status:
 
@@ -45,4 +47,4 @@ There are some major benefits by abstracting specific enrollment behaviors from 
 Some cons:
 
 * The enrollment process _could_ become very complicated, if multiple blocks or modules handled the events in conflicting ways.
-* Other campuses may have to overwrite behaviors by implementing a local plugin, block, or module.
+* Overwriting behaviors must become a program.
