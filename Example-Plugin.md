@@ -22,7 +22,7 @@ abstract class file_source {
   }
 
   function is_valid($extracted) {
-    return $this->row_count > count($line);
+    return $this->row_count == count($line);
   }
 
   function process() {
@@ -44,7 +44,7 @@ abstract class file_source {
 }
 
 class file_semesters extends file_source implements semester_processor {
-  var $row_count = 4;
+  var $row_count = 5;
 
   function transform($extracted) {
     $semester = new stdClass;
@@ -52,7 +52,7 @@ class file_semesters extends file_source implements semester_processor {
     $semester->name = $extracted[1];
     $semester->classes_start = $extracted[2];
     $semester->grades_due = $extracted[3];
-    $semester->session_key = isset($extracted[4]) ? $extracted[4] : "";
+    $semester->session_key = $extracted[4];
 
     return $semester;
   }
