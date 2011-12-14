@@ -17,6 +17,8 @@ A processor has a single purpose: to fetch specific enrollment information from 
 
 The interfaces can be found at the [ues/classes/processors.php](https://github.com/lsuits/ues/blob/master/classes/processors.php)
 
+A UES enrollment provider __must__ provide a valid implementation for `teacher_source` _and_ `student_source` ___or___ `teacher_department_source` _and_ `student_department_source`. A Moodle admin can choose which method to use in the [[cron]] settings.
+
 __Note__: A `teacher_info_processor` is not required by [[the enrollment process]]. The [[public API]] takes advantage of providers who can return this processor for the `reprocess_for` reprocess method.
 
 ## The Provider
