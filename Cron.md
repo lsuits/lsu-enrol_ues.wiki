@@ -2,6 +2,7 @@ UES enrollment tries to be as automatic as possible by running during Moodle [cr
 
 ## Settings
 
+- _Process by Department_: If this option is enabled, then UES will process enrollment information by department instead of section. A provider _may not_ have this method implemented. In such a case, an error will be logged, and you can change the setting.
 - _Daily Cron_: If this is enabled, then UES is automatic. Otherwise, UES is run manually by directing your browser to `{MOODLE_WEB_ROOT}/admin/cron.php`.
 - _Currently Running_: This setting is set by UES when [[the enrollment process]] starts and unset when the process finishes. This setting exists to prevent overlapping UES processes. Should something terrible have happened during the process, an admin can manually unset this setting for the next cron run.
 - _Starting Hour_: This setting will make sure that UES starts on this particular hour. Ideally, you would want this hour to be a low usage time like early in the morning or late at night.
