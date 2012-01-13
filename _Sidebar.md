@@ -11,6 +11,7 @@
     - [[Plugin API]]
     - [[DAO API]]
     - [[Custom DAO's]]
+    - [[Best Practices]]
 - Examples
   - [[Example Plugin]]
   - [[Example Extension]]
