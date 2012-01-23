@@ -10,6 +10,7 @@
     - [[Events]]
     - [[Plugin API]]
     - [[DAO API]]
+    - [[DAO DSL]]
     - [[Custom DAO's]]
     - [[Best Practices]]
 - Examples
