@@ -14,13 +14,10 @@ The API consists of mostly `public static function`s for retrieval convenience.
 - `upgrade`: Pass in a db anonymous object from one of Moodle `$DB->get_record` to upgrade to the class of choice.
 - `get`: Retrieves a single object based on criterion
 - `get_all`: Retrieves multiple objects based on criterion
-- `get_select`: Retrieves multiple objects based on a select statement
 - `delete`: Removes a single record
 - `delete_all`: Removes all records that match criterion
 - `count`: Returns a number based on criterion
-- `count_select`: Returns a number based on select statement
 - `update`: Mass update records with chosen fields based on criterion
-- `update_select`: Mass update records with chosen fields based on criterion
 - `save`: Stores object (non static)
 
 ## Examples
