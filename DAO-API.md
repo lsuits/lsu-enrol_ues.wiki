@@ -12,6 +12,7 @@ The DAO API is a convenience wrapper around common Moodle `$DB` calls.
 The API consists of mostly `public static function`s for retrieval convenience.
 
 - `upgrade`: Pass in a db anonymous object from one of Moodle `$DB->get_record` to upgrade to the class of choice.
+- `by_id`: Retrieves a single object based on numeric id
 - `get`: Retrieves a single object based on criterion
 - `get_all`: Retrieves multiple objects based on criterion
 - `delete`: Removes a single record
