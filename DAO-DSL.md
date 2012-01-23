@@ -43,32 +43,37 @@ $users = ues_user::get_all($filters);
 
 This pattern of filter building is more explicit, and reduces the need to invoke an `__get` calls and all the dsl methods are directly delegated to a build who defines these methods.
 
+## Making your own words
+
+Note that using any word that is not mentioned above cause big problems:
+
 ```
 // This will throw an exception
 $filters->plus('idnumber')->contains('1234');
 ```
 
-## Making your own words
+Adding your own dsl words is as simply as:
 
-Adding your own dsl is as simply as:
-
-1. creating your own dsl field, and
+1. creating your own dsl field who knows these words, and
 2. providing a builder for your custom dsl field
 
 ```
+// I know "contains"!
 class custom_field extends ues_dao_field {
     public function contains($value) {
         return $this->like($value);
     }
 }
 
+// I know about your custom dsl!
 class custom_dsl extends ues_dao_filter_builder {
     public function create_filter($field) {
         return new custom_field($field);
     }
 }
 
+// In action
 $filters = new custom_dsl();
-// Works!
-$filters->idnumber->contains('1234')
+
+$users = ues_user::get_all($filters->idnumber->contains('1234'));
 ```
