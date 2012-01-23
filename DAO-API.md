@@ -21,6 +21,8 @@ The API consists of mostly `public static function`s for retrieval convenience.
 - `update`: Mass update records with chosen fields based on criterion
 - `save`: Stores object (non static)
 
+UES ships with a [dao dsl] that makes building complex select statements pure PHP.
+
 ## Examples
 
 ``` scala
