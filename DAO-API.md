@@ -13,6 +13,7 @@ The API consists of mostly `public static function`s for retrieval convenience.
 
 - `upgrade`: Pass in a db anonymous object from one of Moodle `$DB->get_record` to upgrade to the class of choice.
 - `by_id`: Retrieves a single object based on numeric id
+- `by_sql`: When extremely complex sql is required.
 - `get`: Retrieves a single object based on criterion
 - `get_all`: Retrieves multiple objects based on criterion
 - `delete`: Removes a single record
@@ -21,7 +22,7 @@ The API consists of mostly `public static function`s for retrieval convenience.
 - `update`: Mass update records with chosen fields based on criterion
 - `save`: Stores object (non static)
 
-UES ships with a [dao dsl] that makes building complex select statements pure PHP.
+UES ships with a [[dao dsl]] that makes building complex select statements pure PHP.
 
 ## Examples
 
