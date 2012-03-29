@@ -46,3 +46,6 @@ The UES fires its own events. The primary goal of these events is to allow [[ext
  * `ues_course_severed`: This event is fired when a course in Moodle will be dropped from automatic enrollment: when a section that was marked as pending, and has a valid idnumber.
  * `ues_semester_drop`: A Moodle admin manually deleted a `ues_semester` and all associated data.
  * `ues_section_drop`: Happens during the semester drop. An extension can choose to handle a section instead of a semester.
+ * `ues_course_settings_navigation`: Fired when loading the settings block. Handlers of this event are given the navigation node and the enrollment instance.
+ * `ues_course_edit_form`: Gives extensions the ability to add controls in the course _Edit settings_ form.
+ * `ues_course_edit_validation`: Gives extensions the ability to validation their own additions
