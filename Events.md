@@ -49,3 +49,12 @@ The UES fires its own events. The primary goal of these events is to allow [[ext
  * `ues_course_settings_navigation`: Fired when loading the settings block. Handlers of this event are given the navigation node and the enrollment instance.
  * `ues_course_edit_form`: Gives extensions the ability to add controls in the course _Edit settings_ form.
  * `ues_course_edit_validation`: Gives extensions the ability to validation their own additions
+
+__LSU Provider Events__
+
+- `ues_lsu_anonymous_updated`
+- `ues_lsu_degree_updated`
+- `ues_lsu_student_data_updated`
+- `ues_lsu_sports_updated`
+
+Each source passes in the user entry retrieved from the web service.
