@@ -16,7 +16,8 @@ Sometimes it's best just to see the DSL in action. In this example I'm going to 
 
 The entry point to every standard dsl behavior is `ues::where()`.
 
-```
+``` 
+<?php
 $filters = ues::where()
   ->firstname->starts_with('P')
   ->lastname->ends_with('J')
@@ -33,6 +34,7 @@ The fields prefaces with `user_` are designated meta fields. The API takes advan
 Some camps in PHP do not appreciate this form of dynamics. The DSL allows for explicit method invocation:
 
 ```
+<?php
 $filters = ues::where('firstname')->starts_with('P')
   ->plus('lastname')->ends_with('J')
   ->plus('user_year')->in(1, 4, 6)
@@ -48,6 +50,7 @@ This pattern of filter building is more explicit, and reduces the need to invoke
 Note that using any word that is not mentioned above cause big problems:
 
 ```
+<?php
 // This will throw an exception
 $filters->plus('idnumber')->contains('1234');
 ```
@@ -58,6 +61,7 @@ Adding your own dsl words is as simply as:
 2. providing a builder for your custom dsl field
 
 ```
+<?php
 // I know "contains"!
 class custom_field extends ues_dao_field {
     public function contains($value) {
