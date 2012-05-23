@@ -11,3 +11,5 @@ Extension authors can modify this page to include a link to their extension and 
 - [cps](https://github.com/lsuits/cps): CPS (Course Preferences System) allows instructors to customize creation and enrollment preferences, and adds tables storing these preferences. Follow the previous link to get a better more in-depth description and examples of use cases.
 
 - [ues_logs](https://github.com/lsuits/ues_logs): This extension provides a read only student enrollment log (specifically adds and drops), so teachers can follow enrollment behavior in their class.
+
+- [ues_reprocess](https://github.com/lsuits/ues_reprocess): This extension creates a _Reprocess_ link under the _Users_ node in the _Settings_ block. The extension allows instructors to reprocess the course on demand  (UES is provided time-sensitive information, therefore this is possible).
