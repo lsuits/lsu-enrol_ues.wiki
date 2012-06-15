@@ -10,6 +10,51 @@ Because UES provides dynamic meta table linking (convention over configuration),
 
 All of the recognized words are conveniently placed at the top of [`classes/dao/filter.php`](https://github.com/lsuits/ues/blob/master/classes/dao/filter.php#L3).
 
+## Using Joins
+
+Currently, only the `inner` join is supported. For more complexity, stick with using the `by_sql` method for retrieval.
+
+The sql builder maintains a list of join aliases that can be used to buil rather complex join with pure PHP.
+
+```
+<?php
+
+// Law instructors whose first name begins with J with a fake meta of salary greater than $30,000
+$law_teachers = ues_user::get_all(ues::where()
+  ->join(ues_teacher::tablename(' '), 'teach')->on('id', 'userid')
+  ->join(ues_section::tablename(' '), 'sec')->('teach.sectionid', 'id')
+  ->join(ues_course::tablename(' '), 'cou')->('sec.courseid', 'id')
+  ->cou->department->equal('LAW')
+  ->teach->status->in(ues::ENROLLED, ues::PROCESSED)
+  ->sec->status->equal(ues::MANIFESTED)
+  ->firstname->starts_with('J')
+  ->user_salary->greater(30000))
+);
+```
+
+The above dsl would expand into:
+
+```
+SELECT z.* FROM
+  {enrol_ues_user} z,
+  {enrol_ues_usermeta} a,
+  {enrol_ues_teachers} teach,
+  {enrol_ues_sections} sec,
+  {enrol_ues_courses} cou
+WHERE (z.id = teach.userid)
+  AND (teach.sectionid = sec.id)
+  AND (sec.courseid = cou.id)
+  AND (cou.department = 'LAW')
+  AND (teach.status IN ('processed', 'enrolled'))
+  AND (sec.status IN ('manifested'))
+  AND (z.firstname LIKE 'J%')
+  AND (a.userid = z.id)
+  AND (a.name = 'user_salary')
+  AND (a.value > 30000)
+```
+
+The query expand a lot when meta information is added. The underlying framework expands the meta information almost as if it directly stored on the user table.
+
 ## Examples
 
 Sometimes it's best just to see the DSL in action. In this example I'm going to filter records based on this information: __firstnames__ _starts with_ __P__, __lastnames__ _ends with_ __J__, the number of __years in the institute__ _is either_ __1, 4, 6__, and they possess a __clicker id__.
