@@ -22,8 +22,8 @@ The sql builder maintains a list of join aliases that can be used to buil rather
 // Law instructors whose first name begins with J with a fake meta of salary greater than $30,000
 $law_teachers = ues_user::get_all(ues::where()
   ->join(ues_teacher::tablename(' '), 'teach')->on('id', 'userid')
-  ->join(ues_section::tablename(' '), 'sec')->('teach.sectionid', 'id')
-  ->join(ues_course::tablename(' '), 'cou')->('sec.courseid', 'id')
+  ->join(ues_section::tablename(' '), 'sec')->on('teach.sectionid', 'id')
+  ->join(ues_course::tablename(' '), 'cou')->on('sec.courseid', 'id')
   ->cou->department->equal('LAW')
   ->teach->status->in(ues::ENROLLED, ues::PROCESSED)
   ->sec->status->equal(ues::MANIFESTED)
