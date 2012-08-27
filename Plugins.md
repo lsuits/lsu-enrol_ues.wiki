@@ -7,7 +7,7 @@ Provider plugins can be any external Moodle plugin point that handles two [[even
 - `ues_list_provider`
 - `ues_load_{name}_provider`
 
-Typically, local plugin serve as great Moodle plugin points and UES event handlers. Some providers may require and extra installation step, so be sure to read all documentation regarding the plugin before installing.
+Typically, local plugins serve as great Moodle plugin points and UES event handlers. Some providers may require and extra installation step, so be sure to read all documentation regarding the plugin before installing.
 
 Once the plugin is installed, you can verify that it can be seen by UES by going to _Site Administration_ -> _Plugins_ -> _Enrollments_ -> _UES Enrollment_ -> _Enrollment Provider_. The name of the provider should show up in the dropdown.
 
