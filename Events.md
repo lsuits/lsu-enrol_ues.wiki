@@ -54,5 +54,3 @@ __Subplugin integration__
 
  - `ues_list_provider`: handlers would add their plugin to `$data->plugins`
  - `ues_load_{name}_provider`: handlers would change the `$data->provider_class` appropriately, and load any library code needed by the provider.
-
-Each source passes in the user entry retrieved from the web service.
