@@ -50,11 +50,9 @@ The UES fires its own events. The primary goal of these events is to allow [[ext
  * `ues_course_edit_form`: Gives extensions the ability to add controls in the course _Edit settings_ form.
  * `ues_course_edit_validation`: Gives extensions the ability to validation their own additions
 
-__LSU Provider Events__
+__Subplugin integration__
 
-- `ues_lsu_anonymous_updated`
-- `ues_lsu_degree_updated`
-- `ues_lsu_student_data_updated`
-- `ues_lsu_sports_updated`
+ - `ues_list_provider`: handlers would add their plugin to `$data->plugins`
+ - `ues_load_{name}_provider`: handlers would change the `$data->provider_class` appropriately, and load any library code needed by the provider.
 
 Each source passes in the user entry retrieved from the web service.
