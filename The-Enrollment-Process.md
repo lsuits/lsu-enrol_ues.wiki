@@ -6,7 +6,9 @@ The process is kicked off by Moodle [[cron]]. UES creates an enrollment provider
 
 ## Provisioning
 
-With the enrollment provider created, UES starts provisioning enrollment, conforming to a concrete workflow:
+With the enrollment provider created, UES starts provisioning enrollment.  
+Here, _Provisioning_ means filling the UES DB tables with data from the provider.  
+This process conforms to a concrete workflow:
 
 ### Workflow
 
@@ -21,11 +23,12 @@ With the enrollment provider created, UES starts provisioning enrollment, confor
 
 ## Manifestation
 
-UES calls converting provisioned data into Moodle data (courses, role assignments, etc), __Manifestation__.
+Manifestation is the process by which UES converts _Provisioned_ data into Moodle data (courses, role assignments, etc).
 
-The system couples provisioning and manifestation by default, but there are ways to control creation and enrollment by handling [[events]] through [[extensions]] by changing a section, teacher, or student status.
+During each run, stored sections, teachers, and student statuses are marked as `pending` for each provisioned semester. Once the item is provisioned (section, student, teacher), the item's status is changed to `processed`, and the `ues_<item-type>_processed` is fired. 
 
-During each run, stored sections, teachers, and student statuses are marked as `pending` for each provisioned semester. Once the item is provisioned (section, student, teacher), the item's status is changed to `processed`. The event corresponding to the item is fired. The handler of this event can check that requirements are met, and simply change the status back to `pending`. For example: the [CPS](https://github.com/lsuits/cps) extension uses this for unwanted sections / courses, or course creation and enrollment.
+The system couples provisioning and manifestation, by default.  
+By handling UES [[events]], UES [[extensions]], like CPS, can control creation and enrollment by changing section, teacher, or student _status_ (`PENDING`, `PROCESSED`, etc). Event handlers can check that requirements are met, and simply change the status back to `pending`. For example: the [CPS](https://github.com/lsuits/cps) extension uses this for unwanted sections / courses, or course creation and enrollment.
 
 The `processed` status means that manifestation will occur. Users that remain `pending` when manifestation occurs will be `unenrolled`. A successful manifestation will result in the corresponding status:
 
