@@ -1,22 +1,22 @@
-The UES enrollment process is explain to varying degree of detail in this article.
+The UES enrollment process is explained to varying degree of detail in this article.
 
-## Batter's Up!
+## Batter Up!
 
-The process is kicked off by Moodle [[cron]]. UES creates an enrollment provider plugin from a list of installed [[plugins]], and uses this plugin as its knowledge to the enrollment information storage. The storage could be a file, database, web service, etc.
+The process is kicked off by Moodle [[cron]]. UES creates an enrollment provider plugin from a list of installed [[plugins]], and uses this plugin as its interface to the enrollment database. The database could be a file, RDBMS, web service, etc.
 
 ## Provisioning
 
-With the created enrollment provider, UES starts provisioning while conforming to a concrete workflow:
+With the enrollment provider created, UES starts provisioning enrollment, conforming to a concrete workflow:
 
 ### Workflow
 
-* Semesters are provisioned
-* Courses and Sections are provisioned
-* Teachers are provisioned to sections
-* Students are provisioned to sections
- * Courses are created and users are enrolled
- * Current enrollment is compared, and un-provisioned users are unenrolled
- * Teacher enrollment is compared, and fires `ues_section_primary_change` to be handled
+* Provision Semesters
+* Provision Courses and Sections
+* Provision Teachers to sections
+* Provision Students to sections
+ * Create courses and enroll users
+ * Compare current enrollment with incoming enrollment data, un-enroll students NOT IN the new dataset
+ * Compare current teacher enrollment with incoming enrollment data, and when differences exist, update enrollment and fire `ues_section_primary_change` [event](events).
 * Un-provisioned sections are hidden
 
 ## Manifestation
