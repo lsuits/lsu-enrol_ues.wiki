@@ -2,6 +2,7 @@
 - [[The Enrollment Process]]
 - Moodle Administration
     - [[Cron]]
+    - [[Scheduled Task]]
     - [[Plugins]]
     - [[Extensions]]
 - Developers
