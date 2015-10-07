@@ -2,7 +2,7 @@ The UES enrollment process is explained to varying degree of detail in this arti
 
 ## Batter Up!
 
-The process is kicked off by Moodle [[cron]]. UES creates an enrollment provider plugin from a list of installed [[plugins]], and uses this plugin as its interface to the enrollment database. The database could be a file, RDBMS, web service, etc.
+The process is executed as a Moodle [[Scheduled Task]]. The task can be managed by going to *Site administration -> Server -> Scheduled tasks* (frequency, active status). UES creates an enrollment provider plugin from a list of installed [[plugins]], and uses this plugin as its interface to the enrollment database. The database could be a file, RDBMS, web service, etc.
 
 ## Provisioning
 
